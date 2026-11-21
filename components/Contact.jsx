@@ -71,7 +71,7 @@ export default function Contact() {
 
         {/* ── Section label ── */}
         <motion.div initial="hidden" animate={inView?'show':'hidden'} variants={fadeUp(0)} style={{marginBottom:'4rem'}}>
-          <ScrambleText className="section-label" text="08 — Contact" />
+          <ScrambleText className="section-label" text="06 — Contact" />
           <div className="section-divider" style={{marginTop:12}} />
         </motion.div>
 

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Search, User, Briefcase, Wrench, FolderGit2, Mic, Mail,
+  Search, User, Briefcase, Wrench, FolderGit2, Mail,
   Download, Copy, Github, Linkedin, CornerDownLeft,
 } from 'lucide-react';
 import { track } from '@vercel/analytics';
@@ -28,9 +28,7 @@ export default function CommandPalette() {
     { id: 'experience', label: 'Go to Experience',  hint: 'section', icon: <Briefcase size={15} />,   run: () => scrollToId('experience') },
     { id: 'skills',     label: 'Go to Skills',      hint: 'section', icon: <Wrench size={15} />,      run: () => scrollToId('skills') },
     { id: 'projects',   label: 'Go to Projects',    hint: 'section', icon: <FolderGit2 size={15} />,  run: () => scrollToId('projects') },
-    { id: 'voice',      label: 'Go to Voice Agent', hint: 'section', icon: <Mic size={15} />,         run: () => scrollToId('voice') },
     { id: 'contact',    label: 'Go to Contact',     hint: 'section', icon: <Mail size={15} />,        run: () => scrollToId('contact') },
-    { id: 'friday',     label: 'Talk to Friday',    hint: 'action',  icon: <Mic size={15} />,         run: () => scrollToId('voice') },
     { id: 'resume',     label: 'Download Resume',   hint: 'action',  icon: <Download size={15} />,    run: () => { track('resume_download'); window.open(personal.resumeUrl, '_blank'); } },
     { id: 'email',      label: 'Copy Email',        hint: 'action',  icon: <Copy size={15} />,        run: copyEmail },
     { id: 'github',     label: 'Open GitHub',       hint: 'link',    icon: <Github size={15} />,      run: () => window.open(social.github, '_blank') },

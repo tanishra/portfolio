@@ -52,11 +52,11 @@ export default function Home() {
       <Skills />
       <Projects />
       <Contributions />
-      <VoiceAgent />
+      {/* <VoiceAgent /> — hidden, restore by uncommenting */}
       <Contact />
       <Footer />
       </div>
-      <VoiceWidget />
+      {/* <VoiceWidget /> — hidden, restore by uncommenting */}
       <CommandPalette />
       <EasterEgg />
     </main>
