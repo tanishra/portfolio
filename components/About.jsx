@@ -108,7 +108,7 @@ export default function About() {
 
             <motion.p initial="hidden" animate={inView ? 'show' : 'hidden'} variants={fadeUp(0.35)}
               className="font-display italic font-light text-lg text-[#A3A3A3]">
-              "Agents that survive production."
+              &quot;Agents that survive production.&quot;
             </motion.p>
           </div>
         </div>

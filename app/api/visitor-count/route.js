@@ -1,17 +1,24 @@
 import { NextResponse } from 'next/server';
+import {
+  VISITOR_BADGE_URL,
+  VISITOR_CACHE_TTL,
+  VISITOR_FETCH_TIMEOUT,
+  parseVisitorCount,
+} from '../../../lib/visitorCount.js';
 
 export const dynamic = 'force-dynamic';
 
-const BADGE_URL = 'https://visitor-badge.laobi.icu/badge?page_id=tanishra.portfolio';
+let cached = null; // { count, timestamp }
 
 async function fetchVisitorCount() {
-  const res = await fetch(BADGE_URL, {
+  const res = await fetch(VISITOR_BADGE_URL, {
     method: 'GET',
     headers: {
       Accept: 'image/svg+xml,text/plain,*/*',
       'User-Agent': 'tanish-portfolio-visitor-counter',
     },
     cache: 'no-store',
+    signal: AbortSignal.timeout(VISITOR_FETCH_TIMEOUT),
   });
 
   if (!res.ok) {
@@ -20,20 +27,34 @@ async function fetchVisitorCount() {
   }
 
   const svg = await res.text();
-  const matches = [...svg.matchAll(/<text\b[^>]*>([\d,]+)<\/text>/g)];
-  const countText = matches.at(-1)?.[1]?.replace(/,/g, '');
-  const count = Number(countText);
+  const count = parseVisitorCount(svg);
 
-  if (!Number.isFinite(count)) {
+  if (count === null) {
     throw new Error('Badge counter response did not include a numeric count');
   }
 
   return count;
 }
 
-export async function POST() {
+async function getVisitorCount() {
+  if (cached && Date.now() - cached.timestamp < VISITOR_CACHE_TTL) {
+    return cached.count;
+  }
+
   try {
     const count = await fetchVisitorCount();
+    cached = { count, timestamp: Date.now() };
+    return count;
+  } catch (err) {
+    // Badge service is down/slow: fall back to the last known count if we have one.
+    if (cached) return cached.count;
+    throw err;
+  }
+}
+
+export async function POST() {
+  try {
+    const count = await getVisitorCount();
     return NextResponse.json({ count });
   } catch (err) {
     console.error('[Visitor Counter Error]:', err.message);

@@ -81,7 +81,7 @@ export default function Contact() {
           style={{textAlign:'center', marginBottom:'4rem'}}
         >
           <h2 className="font-display" style={{fontSize:'clamp(2.4rem,6vw,4rem)',fontWeight:700,color:'var(--text-primary)',lineHeight:1.05,marginBottom:16}}>
-            Let's build{' '}
+            Let&apos;s build{' '}
             <em style={{fontWeight:300,fontStyle:'italic',background:'linear-gradient(135deg,var(--accent),var(--accent-dark))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>
               something great.
             </em>
@@ -157,7 +157,7 @@ export default function Contact() {
 
             {/* Tagline */}
             <p className="font-display" style={{fontStyle:'italic',fontWeight:300,fontSize:'1.05rem',color:'var(--text-muted)',lineHeight:1.5}}>
-              "The best way to reach me is still the oldest way — just say hello."
+              &quot;The best way to reach me is still the oldest way — just say hello.&quot;
             </p>
           </motion.div>
 
@@ -199,7 +199,7 @@ export default function Contact() {
                 {status === 'success' && (
                   <motion.div initial={{opacity:0,y:-6}} animate={{opacity:1,y:0}} role="status" aria-live="polite"
                     style={{display:'flex',alignItems:'center',gap:8,padding:'10px 14px',borderRadius:10,border:'1px solid rgba(45,125,82,0.25)',background:'#F0FAF5',color:'var(--success)'}}>
-                    <CheckCircle size={14}/><span style={{fontFamily:'Inter,sans-serif',fontSize:'0.82rem',fontWeight:500}}>Message sent! I'll be in touch soon.</span>
+                    <CheckCircle size={14}/><span style={{fontFamily:'Inter,sans-serif',fontSize:'0.82rem',fontWeight:500}}>Message sent! I&apos;ll be in touch soon.</span>
                   </motion.div>
                 )}
                 {status === 'error' && (

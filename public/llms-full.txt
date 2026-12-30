@@ -27,10 +27,12 @@
 
 ## Projects
 
+- Cortex-OS — intent-to-action browser agent service; FastAPI + arq/Redis queue + browser-use engine behind guardrails, with per-step screenshots and replay.
+- VoyagerAI — conversational multi-agent travel planner in 6 languages; deterministic LangGraph pipeline, LiteLLM, live Tavily research, validated day-by-day itineraries.
 - ARGUS — pre-action authorization firewall for autonomous agents; signed Intent Manifests, 5-layer enforcement pipeline.
-- OmniBrief — ArXiv/GitHub/HN intelligence pipeline; LangGraph dedupe/rank/summarize; newsletter delivery.
-- Taxyn — document intelligence with structured extraction (Instructor).
-- FileBuddy — conversational file agent with Mem0 memory.
+- AuthoGraph AI — multi-agent blog generation and publishing engine; LangGraph + Tavily research, multi-platform publishing, LangSmith observability.
+- AI Flight Search Telegram Bot — natural-language flight search on Telegram via n8n, Amadeus API, and GPT intent classification/extraction.
+- LinkedIn Post Automation — n8n workflow generating and publishing LinkedIn posts from Google Sheets with Gemini, plus CSV reporting and email notifications.
 
 ## Core Stack
 

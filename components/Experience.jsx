@@ -4,6 +4,7 @@ import ScrambleText from './ScrambleText';
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Calendar, Terminal, Activity } from 'lucide-react';
+import Image from 'next/image';
 import { experience } from '../lib/data';
 
 const fadeUp = (delay = 0) => ({
@@ -16,14 +17,27 @@ function CompanyLogo({ url, name }) {
   const isQualtech = name === 'QualtechEdge';
 
   if (url && !error) {
+    const isSvg = url.toLowerCase().endsWith('.svg');
     return (
       <div className={`${isQualtech ? 'bg-[#111111] px-2 py-0.5 rounded border border-white/5' : ''} h-6 flex items-center`}>
-        <img 
-          src={url} 
-          alt={name} 
-          className="h-full w-auto object-contain max-w-[100px] block" 
-          onError={() => setError(true)}
-        />
+        {isSvg ? (
+          // eslint-disable-next-line @next/next/no-img-element -- SVG logos need <img> (next/image requires dangerouslyAllowSVG for SVGs)
+          <img
+            src={url}
+            alt={name}
+            className="h-full w-auto object-contain max-w-[100px] block"
+            onError={() => setError(true)}
+          />
+        ) : (
+          <Image
+            src={url}
+            alt={name}
+            width={93}
+            height={44}
+            className="h-full w-auto object-contain max-w-[100px] block"
+            onError={() => setError(true)}
+          />
+        )}
       </div>
     );
   }
@@ -232,7 +246,7 @@ export default function Experience() {
           <ScrambleText className="section-label" text="02 — Experience" />
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mt-4">
             <h2 className="font-display font-bold leading-none text-5xl md:text-7xl text-[#111111]">
-              Where I've <span className="gradient-text italic font-normal">deployed.</span>
+              Where I&apos;ve <span className="gradient-text italic font-normal">deployed.</span>
             </h2>
             <p className="font-body text-sm text-[#525252] max-w-xs lg:text-right">
               A log of production-grade systems and high-scale AI infrastructure.

@@ -120,8 +120,8 @@ export default function NotFound() {
             Page not found.
           </h2>
           <p className="font-body text-sm text-[var(--text-muted)] leading-relaxed">
-            The agent looked everywhere in memory — this route doesn't exist.
-            <br />Let's get you back to somewhere useful.
+            The agent looked everywhere in memory — this route doesn&apos;t exist.
+            <br />Let&apos;s get you back to somewhere useful.
           </p>
         </motion.div>
 

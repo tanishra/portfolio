@@ -61,7 +61,7 @@ export default function EasterEgg() {
               friday.
             </p>
             <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.6rem', color: 'rgba(250,250,248,0.45)', letterSpacing: '0.08em', marginTop: 2 }}>
-              hello. i'm listening.
+              hello. i&apos;m listening.
             </p>
           </div>
         </motion.div>

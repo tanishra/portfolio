@@ -3,6 +3,20 @@ import { NextResponse } from 'next/server';
 // Cache responses for 1 hour to avoid hammering GitHub's API
 const cache = new Map(); // { username: { data, timestamp } }
 const CACHE_TTL = 60 * 60 * 1000; // 1 hour
+const CACHE_MAX = 100; // bound memory usage
+
+function setCache(username, data) {
+  const now = Date.now();
+  if (!cache.has(username) && cache.size >= CACHE_MAX) {
+    for (const [key, entry] of cache) {
+      if (now - entry.timestamp >= CACHE_TTL) cache.delete(key);
+    }
+    while (cache.size >= CACHE_MAX) {
+      cache.delete(cache.keys().next().value);
+    }
+  }
+  cache.set(username, { data, timestamp: now });
+}
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
@@ -48,7 +62,7 @@ export async function GET(request) {
       total: json.total,
     };
 
-    cache.set(username, { data, timestamp: Date.now() });
+    setCache(username, data);
 
     return NextResponse.json(data, {
       headers: {
@@ -80,7 +94,7 @@ export async function GET(request) {
       if (contributions.length === 0) throw new Error('No data extracted from SVG');
 
       const data = { contributions, total: {} };
-      cache.set(username, { data, timestamp: Date.now() });
+      setCache(username, data);
 
       return NextResponse.json(data, {
         headers: { 'X-Cache': 'MISS-FALLBACK' },

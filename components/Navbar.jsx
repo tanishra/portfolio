@@ -104,7 +104,6 @@ export default function Navbar() {
                   {link.label}
                   <motion.span
                     className="absolute -bottom-0.5 left-0 right-0 h-px rounded-full"
-                    style={{ background: 'var(--accent)' }}
                     initial={false}
                     animate={{ scaleX: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
                     transition={{ duration: 0.2 }}

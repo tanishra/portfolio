@@ -47,7 +47,6 @@ const techMeta = {
   LangSmith:  { domain: 'smith.langchain.com', color: '#1C3C3C' },
   LiveKit:    { si: 'livekit',           color: '#002CF2' },
   DeepEval:   { domain: 'deepeval.com',   color: '#C4614A' },
-  DeepEval:   { domain: 'deepeval.com',   color: '#C4614A' },
   Mem0:       { domain: 'mem0.ai',        color: '#4F46E5' },
   Tavily:     { domain: 'tavily.com',     color: '#8B5CF6' },
   'Claude Code': { icon: 'logos:claude-icon',    color: '#D97757' },

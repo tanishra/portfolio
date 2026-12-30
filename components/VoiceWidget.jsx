@@ -341,7 +341,7 @@ export default function VoiceWidget() {
                     </p>
                     {callState === 'active' && (
                       <p style={{ fontFamily: 'Inter', fontSize: '0.68rem', color: '#A3A3A3', marginTop: '6px' }}>
-                        try "go to projects" or "who is tanish"
+                        try &quot;go to projects&quot; or &quot;who is tanish&quot;
                       </p>
                     )}
                   </>
