@@ -57,7 +57,7 @@ function Tooltip({ cell, pos }) {
       position:'fixed', zIndex:50, left:pos.x+14, top:pos.y-56,
       padding:'8px 12px', borderRadius:10,
       background:'#111111', color:'#FAFAF8',
-      fontFamily:'JetBrains Mono,monospace', fontSize:'0.7rem',
+      fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem',
       pointerEvents:'none', whiteSpace:'nowrap',
       boxShadow:'0 4px 16px rgba(0,0,0,0.15)',
     }}>
@@ -156,7 +156,7 @@ export default function Contributions() {
             <motion.button
               onClick={fetchContributions} disabled={loading}
               whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-              style={{ display:'flex', alignItems:'center', gap:5, padding:'7px 13px', borderRadius:9, border:'1px solid #E8E6E0', background:'#FAFAF8', fontFamily:'JetBrains Mono,monospace', fontSize:'0.65rem', color:'#525252', cursor:'pointer', transition:'all 0.2s', opacity: loading ? 0.5 : 1 }}
+              style={{ display:'flex', alignItems:'center', gap:5, padding:'7px 13px', borderRadius:9, border:'1px solid #E8E6E0', background:'#FAFAF8', fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', color:'#525252', cursor:'pointer', transition:'all 0.2s', opacity: loading ? 0.5 : 1 }}
             >
               <RefreshCw size={11} style={{ animation: loading ? 'spin 1s linear infinite' : 'none' }} />
               {loading ? 'Loading…' : 'Refresh'}
@@ -197,7 +197,7 @@ export default function Contributions() {
                 >
                   <div style={{ display:'flex', alignItems:'center', gap:6 }}>
                     <span style={{ color: s.color }}>{s.icon}</span>
-                    <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.55rem', textTransform:'uppercase', letterSpacing:'0.12em', color:'#A3A3A3' }}>
+                    <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', textTransform:'uppercase', letterSpacing:'0.1em', color:'#6B6B6B' }}>
                       {s.label}
                     </span>
                   </div>
@@ -221,34 +221,45 @@ export default function Contributions() {
               <div style={{ padding:'12px 20px', borderBottom:'1px solid #E8E6E0', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
                 <div style={{ display:'flex', alignItems:'center', gap:7 }}>
                   <div style={{ width:3, height:14, borderRadius:99, background:'#C4614A' }} />
-                  <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.6rem', textTransform:'uppercase', letterSpacing:'0.15em', color:'#525252' }}>
+                  <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', textTransform:'uppercase', letterSpacing:'0.12em', color:'#525252' }}>
                     Activity — past 12 months
                   </span>
                 </div>
                 <div style={{ display:'flex', alignItems:'center', gap:5 }}>
-                  <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.55rem', color:'#A3A3A3' }}>Less</span>
+                  <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', color:'#6B6B6B' }}>Less</span>
                   {[0, 1, 3, 6, 12].map(n => {
                     const { bg, border } = getColor(n);
                     return <div key={n} style={{ width:10, height:10, borderRadius:2, background:bg, border:`1px solid ${border}` }} />;
                   })}
-                  <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.55rem', color:'#A3A3A3' }}>More</span>
+                  <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', color:'#6B6B6B' }}>More</span>
                 </div>
               </div>
 
               <div style={{ flex:1, padding:'20px', display:'flex', alignItems:'center', justifyContent: 'center', overflow: 'hidden' }}>
                 {loading && grid.length === 0 ? (
-                  <div style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'100%', height:120, gap:8, color:'#A3A3A3' }}>
-                    <RefreshCw size={14} style={{ animation:'spin 1s linear infinite' }} />
-                    <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem' }}>Fetching GitHub data…</span>
+                  <div role="status" aria-live="polite" style={{ width:'100%' }}>
+                    <span className="sr-only">Fetching GitHub data…</span>
+                    <div aria-hidden="true" style={{ display:'flex', flexDirection:'column', gap:6 }}>
+                      <div style={{ height:14, width:'62%', borderRadius:4, background:'#EFEDE8' }} />
+                      <div style={{ display:'flex', gap:3, width:'100%' }}>
+                        {Array.from({ length: 53 }).map((_, wi) => (
+                          <div key={wi} style={{ display:'flex', flexDirection:'column', gap:3, flex:1 }}>
+                            {Array.from({ length: 7 }).map((_, di) => (
+                              <div key={di} className="contrib-skeleton-cell" style={{ width:'100%', paddingTop:'100%', borderRadius:2, background:'#EFEDE8' }} />
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 ) : loadState === 'error' ? (
-                  <div style={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', width:'100%', height:120, gap:10, color:'#A3A3A3' }}>
+                  <div style={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', width:'100%', height:120, gap:10, color:'#6B6B6B' }}>
                     <span style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', display:'flex', alignItems:'center', gap:6 }}>
                       <AlertCircle size={14} /> GitHub data unavailable
                     </span>
                     <button
                       onClick={fetchContributions}
-                      style={{ display:'flex', alignItems:'center', gap:5, padding:'6px 12px', borderRadius:9, border:'1px solid #E8E6E0', background:'#FAFAF8', fontFamily:'JetBrains Mono,monospace', fontSize:'0.65rem', color:'#525252', cursor:'pointer' }}
+                      style={{ display:'flex', alignItems:'center', gap:5, padding:'6px 12px', borderRadius:9, border:'1px solid #E8E6E0', background:'#FAFAF8', fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', color:'#525252', cursor:'pointer' }}
                     >
                       <RefreshCw size={11} /> Retry
                     </button>
@@ -262,8 +273,8 @@ export default function Contributions() {
                             key={`${label}-${wi}`}
                             style={{
                               position:'absolute',
-                              fontFamily:'JetBrains Mono,monospace', fontSize:'0.55rem',
-                              color:'#A3A3A3',
+                              fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', lineHeight:1,
+                              color:'#6B6B6B',
                               left:`${(wi / grid.length) * 100}%`,
                               whiteSpace:'nowrap',
                             }}
@@ -277,7 +288,7 @@ export default function Contributions() {
                     <div style={{ display:'flex', gap:6, alignItems:'flex-start', width: '100%' }}>
                       <div style={{ display:'flex', flexDirection:'column', gap:3, marginRight:4, flexShrink:0, paddingTop:1 }}>
                         {DAYS.map((d, i) => (
-                          <div key={i} style={{ height:12, fontFamily:'JetBrains Mono,monospace', fontSize:'0.5rem', color:'#A3A3A3', display:'flex', alignItems:'center' }}>
+                          <div key={i} style={{ height:12, fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', lineHeight:1, color:'#6B6B6B', display:'flex', alignItems:'center' }}>
                             {d}
                           </div>
                         ))}
@@ -323,13 +334,18 @@ export default function Contributions() {
           initial="hidden" animate={inView ? 'show' : 'hidden'} variants={fadeUp(0.35)}
           style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:6, marginTop:12 }}
         >
-          <p style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.62rem', color:'#A3A3A3' }}>
+          <p style={{ fontFamily:'JetBrains Mono,monospace', fontSize:'0.75rem', color:'#6B6B6B' }}>
             Past 365 days of execution
           </p>
         </motion.div>
       </div>
 
-      <style>{`@keyframes spin { from { transform:rotate(0deg) } to { transform:rotate(360deg) } }`}</style>
+      <style>{`
+        @keyframes spin { from { transform:rotate(0deg) } to { transform:rotate(360deg) } }
+        @keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+        .contrib-skeleton-cell { animation: skeleton-pulse 1.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .contrib-skeleton-cell { animation: none; } }
+      `}</style>
       <Tooltip cell={tooltip.cell} pos={tooltip.pos} />
     </section>
   );

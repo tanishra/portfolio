@@ -128,7 +128,7 @@ function SkillCard({ name, index, isTool = false, description = "" }) {
         <div className="w-full">
           <h4 className="font-body text-[13px] font-semibold text-[#111111]">{label}</h4>
           {isTool && description && (
-             <p className="font-body text-[11px] text-[#A3A3A3] mt-1 leading-tight line-clamp-2">{description}</p>
+             <p className="font-body text-xs text-[var(--text-muted)] mt-1 leading-tight line-clamp-2">{description}</p>
           )}
           {!isTool && <div className="h-0.5 w-0 group-hover:w-full transition-all duration-500 mt-1 mx-auto" style={{ background: color }} />}
         </div>
@@ -176,7 +176,7 @@ export default function Skills() {
             {['skills', 'tools'].map((v) => (
               <button key={v} onClick={() => { setView(v); if(v==='tools') setActiveToolCat('All'); else setActiveKey('languages'); }}
                 aria-pressed={view === v}
-                className={`px-8 py-2.5 rounded-xl font-body text-sm font-semibold transition-all duration-300 ${view === v ? 'bg-white text-[#111111] shadow-sm' : 'text-[#A3A3A3] hover:text-[#525252]'}`}>
+                className={`px-8 py-2.5 rounded-xl font-body text-sm font-semibold transition-all duration-300 ${view === v ? 'bg-white text-[#111111] shadow-sm' : 'text-[var(--text-muted)] hover:text-[#525252]'}`}>
                 {v === 'skills' ? 'Core Stack' : 'AI Ecosystem'}
               </button>
             ))}
@@ -189,7 +189,7 @@ export default function Skills() {
               <button key={cat.key} onClick={() => setKey(cat.key)} aria-pressed={currentActiveKey === cat.key}
                 className={`px-5 py-2.5 rounded-xl font-body text-sm font-medium transition-all duration-300 relative ${currentActiveKey === cat.key ? 'text-white' : 'text-[#525252] hover:bg-[#F4F2EE]'}`}>
                 {currentActiveKey === cat.key && (
-                  <motion.div layoutId="activeTab" className="absolute inset-0 bg-[#C4614A] rounded-xl" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
+                  <motion.div layoutId="activeTab" className="absolute inset-0 bg-[var(--accent-cta)] rounded-xl" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
                 )}
                 <span className="relative z-10">{cat.label}</span>
               </button>

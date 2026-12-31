@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Mail, MoveRight } from 'lucide-react';
 import Magnetic from './Magnetic';
 import useISTTime from '../lib/useISTTime';
+import { scrollToId } from '../lib/motion';
 import { personal, social } from '../lib/data';
 
 /* ── Typewriter ──────────────────────────────────────────────── */
@@ -231,7 +232,7 @@ export default function Hero() {
               <span className="font-display font-bold text-xl text-[var(--text-primary)] italic">
                 Tanish Rajput <span style={{ color: 'var(--accent)', fontStyle: 'normal' }}>—</span>
               </span>
-              <span className="font-mono text-xs tracking-widest uppercase text-[var(--accent)] block">
+              <span className="font-mono text-xs tracking-widest uppercase text-[var(--accent-text)] block">
                 AI Engineer · India / भारत
               </span>
             </div>
@@ -258,9 +259,9 @@ export default function Hero() {
           {/* Typewriter */}
           <motion.div variants={item} className="mb-6 h-7">
             <p className="font-mono text-sm text-[var(--text-muted)]">
-              <span style={{ color: 'var(--accent)' }}>→ </span>
+              <span style={{ color: 'var(--accent-text)' }}>→ </span>
               {typed}
-              <span className="cursor-blink" style={{ color: 'var(--accent)', marginLeft: 2 }}>|</span>
+              <span className="cursor-blink" style={{ color: 'var(--accent-text)', marginLeft: 2 }}>|</span>
             </p>
           </motion.div>
 
@@ -279,7 +280,7 @@ export default function Hero() {
           <motion.div variants={item} className="flex flex-wrap items-center gap-3 mb-12">
             <Magnetic>
               <motion.button
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToId('projects')}
                 className="btn-accent"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
@@ -290,7 +291,7 @@ export default function Hero() {
             </Magnetic>
             <Magnetic>
               <motion.button
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToId('contact')}
                 className="btn-ghost"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
@@ -329,8 +330,8 @@ export default function Hero() {
 
       {/* Scroll cue */}
       <motion.button
-        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors group"
+        onClick={() => scrollToId('about')}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--accent-text)] transition-colors group"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.4, duration: 0.5 }}

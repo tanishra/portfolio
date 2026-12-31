@@ -21,8 +21,8 @@ function DefinitionCard() {
   return (
     <div className="rounded-2xl border border-[#E8E6E0] bg-[#FAFAF8] p-6 max-w-xl">
       <p className="font-display text-2xl text-[#111111]">
-        agentic <span className="font-mono text-xs text-[#A3A3A3] font-normal">/eɪˈdʒen.tɪk/</span>
-        <span className="font-mono text-[10px] text-[#C4614A] ml-2 uppercase tracking-widest">adj.</span>
+        agentic <span className="font-mono text-xs text-[var(--text-muted)] font-normal">/eɪˈdʒen.tɪk/</span>
+        <span className="font-mono text-xs text-[var(--accent-text)] ml-2 uppercase tracking-widest">adj.</span>
       </p>
       <p className="font-body text-sm text-[#525252] mt-3 leading-relaxed">
         systems that <em className="text-[#111111]">act</em>, not just answer.
@@ -63,7 +63,7 @@ export default function About() {
                   className="object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-gradient-to-t from-black/60 to-transparent p-3 pt-8">
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-white/90">
+                  <span className="font-mono text-xs uppercase tracking-widest text-white/90">
                     noida, in · available
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export default function About() {
 
             <div className="flex flex-wrap gap-2 mt-8">
               {facts.map((f, i) => (
-                <div key={i} className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#E8E6E0] bg-[#F4F2EE] text-[#525252] text-[11px] font-medium">
+                <div key={i} className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#E8E6E0] bg-[#F4F2EE] text-[#525252] text-xs font-medium">
                   <span className="text-[#C4614A]">{f.icon}</span>
                   {f.text}
                 </div>
@@ -107,7 +107,7 @@ export default function About() {
             </motion.div>
 
             <motion.p initial="hidden" animate={inView ? 'show' : 'hidden'} variants={fadeUp(0.35)}
-              className="font-display italic font-light text-lg text-[#A3A3A3]">
+              className="font-display italic font-light text-lg text-[var(--text-muted)]">
               &quot;Agents that survive production.&quot;
             </motion.p>
           </div>

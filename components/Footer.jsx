@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Mail, FileText, Eye, ArrowUp } from 'lucide-react';
 import { personal, social } from '../lib/data';
 import useISTTime from '../lib/useISTTime';
+import { scrollToTop } from '../lib/motion';
 
 const footerLinks = [
   { label:'GitHub',   href:social.github,      icon:<GH/> },
@@ -39,20 +40,20 @@ function VisitorCounter() {
   }, []);
 
   return (
-    <div style={{ 
-      display: 'inline-flex', 
-      alignItems: 'center', 
-      gap: 6, 
-      padding: '4px 10px', 
-      borderRadius: 99, 
-      border: '1px solid var(--border)', 
+    <div style={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6,
+      padding: '4px 10px',
+      borderRadius: 99,
+      border: '1px solid var(--border)',
       background: 'var(--surface)',
       width: 'fit-content'
     }}>
       <Eye size={11} style={{ color: 'var(--accent)' }} />
-      <span style={{ 
-        fontFamily: 'JetBrains Mono, monospace', 
-        fontSize: '0.62rem', 
+      <span style={{
+        fontFamily: 'JetBrains Mono, monospace',
+        fontSize: '0.75rem',
         color: 'var(--text-secondary)',
         whiteSpace: 'nowrap'
       }}>
@@ -72,7 +73,7 @@ function VisitorCounter() {
 
 export default function Footer() {
   const time = useISTTime();
-  const scrollTop=()=>window.scrollTo({top:0,behavior:'smooth'});
+  const scrollTop=()=>scrollToTop();
   return (
     <footer style={{borderTop:'1px solid var(--border)',paddingTop:'4rem',paddingBottom:'2.5rem',background:'var(--bg)'}}>
       <div style={{maxWidth:1152,margin:'0 auto',padding:'0 1.5rem'}}>
@@ -84,18 +85,18 @@ export default function Footer() {
             <p style={{fontFamily:'Inter,sans-serif',fontSize:'0.8rem',color:'var(--text-muted)',maxWidth:260,lineHeight:1.6}}>AI Engineer building LLM systems, voice agents, and AI-powered products.</p>
             <VisitorCounter/>
             {time && (
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.6rem', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
                 Noida, IN · {time} IST
               </span>
             )}
           </div>
           <div style={{display:'flex',flexDirection:'column',gap:8}}>
-            <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.6rem',textTransform:'uppercase',letterSpacing:'0.15em',color:'var(--text-muted)',marginBottom:4}}>Connect</p>
+            <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',textTransform:'uppercase',letterSpacing:'0.15em',color:'var(--text-muted)',marginBottom:4}}>Connect</p>
             {footerLinks.map(l=>(
               <motion.a key={l.label} href={l.href} target={l.href.startsWith('mailto')||l.href===personal.resumeUrl?undefined:'_blank'} rel="noopener noreferrer"
                 style={{display:'flex',alignItems:'center',gap:8,fontFamily:'Inter,sans-serif',fontSize:'0.85rem',color:'var(--text-secondary)',textDecoration:'none',transition:'color 0.15s'}}
                 whileHover={{x:3}} transition={{duration:0.15}}
-                onMouseEnter={e=>{e.currentTarget.style.color='var(--accent)';}} onMouseLeave={e=>{e.currentTarget.style.color='var(--text-secondary)';}}>
+                onMouseEnter={e=>{e.currentTarget.style.color='var(--accent-text)';}} onMouseLeave={e=>{e.currentTarget.style.color='var(--text-secondary)';}}>
                 {l.icon}{l.label}
               </motion.a>
             ))}
@@ -103,10 +104,10 @@ export default function Footer() {
         </div>
         <div style={{height:1,background:'var(--border)',marginBottom:'1.5rem'}} />
         <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:12}}>
-          <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.65rem',color:'var(--text-muted)'}}>© {new Date().getFullYear()} Tanish Rajput. All rights reserved.</p>
-          
-          <motion.button onClick={scrollTop} whileHover={{y:-2}} style={{display:'flex',alignItems:'center',gap:5,fontFamily:'JetBrains Mono,monospace',fontSize:'0.65rem',color:'var(--text-muted)',background:'none',border:'none',cursor:'pointer'}}
-            onMouseEnter={e=>{e.currentTarget.style.color='var(--accent)';}} onMouseLeave={e=>{e.currentTarget.style.color='var(--text-muted)';}}>
+          <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',color:'var(--text-muted)'}}>© {new Date().getFullYear()} Tanish Rajput. All rights reserved.</p>
+
+          <motion.button onClick={scrollTop} whileHover={{y:-2}} style={{display:'flex',alignItems:'center',gap:5,fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',color:'var(--text-muted)',background:'none',border:'none',cursor:'pointer'}}
+            onMouseEnter={e=>{e.currentTarget.style.color='var(--accent-text)';}} onMouseLeave={e=>{e.currentTarget.style.color='var(--text-muted)';}}>
             <ArrowUp size={12}/> Back to top
           </motion.button>
         </div>

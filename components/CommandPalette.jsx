@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { track } from '@vercel/analytics';
 import { personal, social } from '../lib/data';
+import { scrollToId } from '../lib/motion';
 
 const isTyping = () => {
   const el = document.activeElement;
@@ -34,10 +35,6 @@ export default function CommandPalette() {
     { id: 'github',     label: 'Open GitHub',       hint: 'link',    icon: <Github size={15} />,      run: () => window.open(social.github, '_blank') },
     { id: 'linkedin',   label: 'Open LinkedIn',     hint: 'link',    icon: <Linkedin size={15} />,    run: () => window.open(social.linkedin, '_blank') },
   ], []);
-
-  function scrollToId(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  }
 
   function copyEmail() {
     navigator.clipboard?.writeText(personal.email).then(() => {
@@ -139,23 +136,23 @@ export default function CommandPalette() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px 18px', borderBottom: '1px solid #F4F2EE' }}>
-              <Search size={16} color="#A3A3A3" />
+              <Search size={16} color="#6B6B6B" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or search…"
                 style={{
-                  flex: 1, border: 'none', outline: 'none', background: 'transparent',
+                  flex: 1, border: 'none', background: 'transparent', borderRadius: 4,
                   fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem', color: '#111111',
                 }}
               />
-              <kbd style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.6rem', color: '#A3A3A3', padding: '3px 7px', borderRadius: 6, border: '1px solid #E8E6E0', background: '#F4F2EE' }}>ESC</kbd>
+              <kbd style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: '#6B6B6B', padding: '3px 7px', borderRadius: 6, border: '1px solid #E8E6E0', background: '#F4F2EE' }}>ESC</kbd>
             </div>
 
             <div ref={listRef} style={{ maxHeight: 320, overflowY: 'auto', padding: 8 }}>
               {filtered.length === 0 && (
-                <p style={{ padding: '24px 16px', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', color: '#A3A3A3', textAlign: 'center' }}>
+                <p style={{ padding: '24px 16px', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: '#6B6B6B', textAlign: 'center' }}>
                   no matches
                 </p>
               )}
@@ -171,21 +168,21 @@ export default function CommandPalette() {
                     cursor: 'pointer', textAlign: 'left', transition: 'background 0.12s',
                   }}
                 >
-                  <span style={{ color: i === index ? '#C4614A' : '#A3A3A3', display: 'flex', flexShrink: 0 }}>{a.icon}</span>
+                  <span style={{ color: i === index ? 'var(--accent-text)' : '#6B6B6B', display: 'flex', flexShrink: 0 }}>{a.icon}</span>
                   <span style={{ flex: 1, fontFamily: 'Inter, sans-serif', fontSize: '0.85rem', fontWeight: 500, color: i === index ? '#111111' : '#525252' }}>
                     {a.id === 'email' && copied ? 'Copied!' : a.label}
                   </span>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.58rem', color: '#D4D2CE', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: '#6B6B6B', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     {a.hint}
                   </span>
-                  {i === index && <CornerDownLeft size={13} color="#C4614A" />}
+                  {i === index && <CornerDownLeft size={13} color="var(--accent-text)" />}
                 </button>
               ))}
             </div>
 
             <div style={{ padding: '10px 18px', borderTop: '1px solid #F4F2EE', display: 'flex', gap: 16 }}>
               {['↑↓ navigate', '↵ select', 'esc close'].map(h => (
-                <span key={h} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.58rem', color: '#A3A3A3' }}>{h}</span>
+                <span key={h} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: '#6B6B6B' }}>{h}</span>
               ))}
             </div>
           </motion.div>

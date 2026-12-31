@@ -26,6 +26,8 @@ function CompanyLogo({ url, name }) {
             src={url}
             alt={name}
             className="h-full w-auto object-contain max-w-[100px] block"
+            loading="lazy"
+            decoding="async"
             onError={() => setError(true)}
           />
         ) : (
@@ -43,7 +45,7 @@ function CompanyLogo({ url, name }) {
   }
 
   return (
-    <div className="w-6 h-6 rounded bg-[#C4614A]/10 flex items-center justify-center text-[10px] font-bold text-[#C4614A]">
+    <div className="w-6 h-6 rounded bg-[#C4614A]/10 flex items-center justify-center text-xs font-bold text-[var(--accent-text)]">
       {name.charAt(0)}
     </div>
   );
@@ -110,7 +112,7 @@ function ExpRow({ exp, i, inView }) {
             </div>
             {exp.current && <span className="text-[#E8E6E0]">/</span>}
             {exp.current && (
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-[#C4614A]/20 bg-[#C4614A]/5 text-[#C4614A] text-[10px] font-mono uppercase tracking-widest">
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-[#C4614A]/20 bg-[#C4614A]/5 text-[var(--accent-text)] text-xs font-mono uppercase tracking-widest">
                 <Activity size={10} className="animate-pulse" />
                 Current
               </div>
@@ -118,7 +120,7 @@ function ExpRow({ exp, i, inView }) {
           </div>
 
           {/* Role Title */}
-          <h3 className="font-display text-3xl md:text-4xl font-bold text-[#111111] mb-6 group-hover:text-[#C4614A] transition-colors duration-500">
+          <h3 className="font-display text-3xl md:text-4xl font-bold text-[#111111] mb-6 group-hover:text-[var(--accent-text)] transition-colors duration-500">
             {exp.role}
           </h3>
 
@@ -136,7 +138,7 @@ function ExpRow({ exp, i, inView }) {
                           href={exp.productUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold text-[#111111] border-b border-[#C4614A]/30 hover:text-[#C4614A] hover:border-[#C4614A] transition-colors"
+                          className="font-semibold text-[#111111] border-b border-[#C4614A]/30 hover:text-[var(--accent-text)] hover:border-[#C4614A] transition-colors"
                         >
                           FRIDA
                         </a>
@@ -157,12 +159,12 @@ function ExpRow({ exp, i, inView }) {
           {/* Agents shipped under this role */}
           {exp.agents && (
             <div className="mb-10 max-w-2xl">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[#A3A3A3]">also shipped</span>
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">also shipped</span>
               <div className="mt-2 space-y-1.5">
                 {exp.agents.map((a) => (
-                  <div key={a.name} className="flex items-baseline gap-3 font-mono text-[11px]">
-                    <span className="text-[#C4614A] font-semibold shrink-0">{a.name}</span>
-                    <span className="text-[#A3A3A3]">—</span>
+                  <div key={a.name} className="flex items-baseline gap-3 font-mono text-xs">
+                    <span className="text-[var(--accent-text)] font-semibold shrink-0">{a.name}</span>
+                    <span className="text-[var(--text-muted)]">—</span>
                     <span className="text-[#525252]">{a.desc}</span>
                   </div>
                 ))}
@@ -172,11 +174,11 @@ function ExpRow({ exp, i, inView }) {
 
           {/* Bottom Metadata */}
           <div className="flex flex-wrap items-center gap-8 pt-8 border-t border-[#E8E6E0]/50">
-            <div className="flex items-center gap-2 text-[#A3A3A3] font-mono text-xs uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-[var(--text-muted)] font-mono text-xs uppercase tracking-wider">
               <Calendar size={14} className="text-[#C4614A]" />
               {exp.period}
             </div>
-            <div className="flex items-center gap-2 text-[#A3A3A3] font-mono text-xs uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-[var(--text-muted)] font-mono text-xs uppercase tracking-wider">
               <Terminal size={14} className="text-[#C4614A]" />
               {exp.type}
             </div>
@@ -186,14 +188,14 @@ function ExpRow({ exp, i, inView }) {
 
       {/* Tech DNA Rail - Far Right */}
       <div className="lg:col-span-2 hidden lg:flex flex-col gap-2 pt-2">
-        <span className="font-mono text-[9px] uppercase tracking-widest text-[#A3A3A3] mb-2">built with</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">built with</span>
         {exp.tech.map((t) => (
           <div
             key={t.name}
             onMouseEnter={() => setHoveredTech(t.name)}
             onMouseLeave={() => setHoveredTech(null)}
-            className={`relative text-[10px] font-mono flex items-center gap-2 transition-colors cursor-default ${
-              hoveredTech === t.name ? 'text-[#C4614A]' : 'text-[#525252] group-hover:text-[#111111]'
+            className={`relative text-xs font-mono flex items-center gap-2 transition-colors cursor-default ${
+              hoveredTech === t.name ? 'text-[var(--accent-text)]' : 'text-[#525252] group-hover:text-[#111111]'
             }`}
           >
             <div className={`w-1 h-1 rounded-full transition-colors ${hoveredTech === t.name ? 'bg-[#C4614A]' : 'bg-[#E8E6E0] group-hover:bg-[#C4614A]'}`} />
@@ -214,8 +216,8 @@ function ExpRow({ exp, i, inView }) {
                     className="relative"
                   >
                     <div className="rounded-lg bg-[#111111] px-3 py-2.5 shadow-xl">
-                      <div className="text-[9px] text-[#E8896F] uppercase tracking-widest mb-0.5">{t.name}</div>
-                      <div className="text-[10px] text-white/80 leading-snug font-body">{t.usage}</div>
+                      <div className="text-xs text-[#E8896F] uppercase tracking-widest mb-0.5">{t.name}</div>
+                      <div className="text-xs text-white/80 leading-snug font-body">{t.usage}</div>
                     </div>
                     <span className="absolute top-1/2 -translate-y-1/2 -right-1 w-2 h-2 rotate-45 bg-[#111111]" />
                   </motion.div>

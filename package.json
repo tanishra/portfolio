@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "postinstall": "node -e \"const fs=require('fs'),p='node_modules/tsconfig.json';fs.existsSync('node_modules')&&!fs.existsSync(p)&&fs.writeFileSync(p,JSON.stringify({compilerOptions:{target:'es2022',module:'esnext',strict:true,skipLibCheck:true}}))\""
   },
   "dependencies": {

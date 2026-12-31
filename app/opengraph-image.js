@@ -70,7 +70,7 @@ export default async function Image() {
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#2D7D52' }} />
-            <span style={{ fontFamily: 'monospace', fontSize: 14, color: '#A3A3A3', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+            <span style={{ fontFamily: 'monospace', fontSize: 14, color: '#6B6B6B', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
               AI Engineer · Available
             </span>
           </div>
@@ -131,7 +131,7 @@ export default async function Image() {
             right: 80,
             fontFamily: 'monospace',
             fontSize: 18,
-            color: '#A3A3A3',
+            color: '#6B6B6B',
           }}
         >
           tanish.website

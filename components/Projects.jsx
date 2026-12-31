@@ -17,7 +17,7 @@ function ProjectImage({ src, alt, className = "", style = {} }) {
   if (!src || error) {
     return (
       <div className={`w-full h-full bg-[#F4F2EE] flex items-center justify-center ${className}`} style={style}>
-        <ImageIcon size={32} className="text-[#A3A3A3] opacity-20" />
+        <ImageIcon size={32} className="text-[#6B6B6B] opacity-20" />
       </div>
     );
   }
@@ -105,10 +105,8 @@ function ExpandModal({ project, onClose }) {
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #FAFAF8 0%, transparent 60%)' }} />
               
               {/* Header Controls */}
-              <div style={{ position: 'absolute', top: 24, left: 32, right: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 10 }}>
-                <div style={{ display: 'flex', gap: 12 }}>
-                </div>
-                <button onClick={onClose} aria-label="Close project details" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.2s' }}>
+              <div style={{ position: 'absolute', top: 24, right: 32, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', zIndex: 10 }}>
+                <button onClick={onClose} aria-label="Close project details" className="focus-ring-light" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.2s' }}>
                   <X size={20} />
                 </button>
               </div>
@@ -118,7 +116,7 @@ function ExpandModal({ project, onClose }) {
                 <h2 className="font-display" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, color: '#111111', lineHeight: 1 }}>
                   {project.name}
                 </h2>
-                <p style={{ fontFamily: 'Inter', fontSize: '1rem', color: '#C4614A', fontWeight: 500, marginTop: 12 }}>
+                <p style={{ fontFamily: 'Inter', fontSize: '1rem', color: 'var(--accent-text)', fontWeight: 500, marginTop: 12 }}>
                   {project.tagline}
                 </p>
               </div>
@@ -130,7 +128,7 @@ function ExpandModal({ project, onClose }) {
                 {/* Main Info */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
                   <div>
-                    <h4 style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: '#A3A3A3', fontFamily: 'JetBrains Mono', marginBottom: 16 }}>Description</h4>
+                    <h4 style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: '#6B6B6B', fontFamily: 'JetBrains Mono', marginBottom: 16 }}>Description</h4>
                     <p style={{ fontSize: '1.05rem', color: '#525252', lineHeight: 1.8, fontFamily: 'Inter' }}>
                       {project.description}
                     </p>
@@ -138,7 +136,7 @@ function ExpandModal({ project, onClose }) {
 
                   <div style={{ display: 'flex', gap: 16 }}>
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 24px', background: '#C4614A', color: '#FFF', borderRadius: 14, textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}>
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 24px', background: 'var(--accent-cta)', color: '#FFF', borderRadius: 14, textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}>
                         <Github size={18} /> Source Code <ArrowUpRight size={14} />
                       </a>
                     )}
@@ -153,12 +151,12 @@ function ExpandModal({ project, onClose }) {
                 {/* Sidebar Specs */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
                   <div>
-                    <h4 style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: '#A3A3A3', fontFamily: 'JetBrains Mono', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <h4 style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: '#6B6B6B', fontFamily: 'JetBrains Mono', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
                       <Terminal size={14} /> System Stack
                     </h4>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                       {project.tech.map(t => (
-                        <span key={t} style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(196,97,74,0.05)', color: '#C4614A', border: '1px solid rgba(196,97,74,0.1)', fontSize: '0.75rem', fontFamily: 'JetBrains Mono', fontWeight: 500 }}>
+                        <span key={t} style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(196,97,74,0.05)', color: 'var(--accent-text)', border: '1px solid rgba(196,97,74,0.1)', fontSize: '0.75rem', fontFamily: 'JetBrains Mono', fontWeight: 500 }}>
                           {t}
                         </span>
                       ))}
@@ -255,7 +253,7 @@ function ProjectCard({ project, index, onOpen, inView }) {
 
       {/* Info area */}
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column', gap: 12, position: 'relative', zIndex: 2 }}>
-        <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.65rem', color: '#C4614A', textTransform: 'uppercase', letterSpacing: '0.2em', fontWeight: 700 }}>
+        <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.75rem', color: 'var(--accent-text)', textTransform: 'uppercase', letterSpacing: '0.2em', fontWeight: 700 }}>
           {project.category}
         </span>
 
@@ -269,12 +267,12 @@ function ProjectCard({ project, index, onOpen, inView }) {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
           {project.tech.slice(0, 3).map(t => (
-            <span key={t} style={{ padding: '6px 12px', borderRadius: 10, fontFamily: 'JetBrains Mono', fontSize: '0.65rem', color: hovered ? '#C4614A' : '#525252', background: hovered ? 'rgba(196,97,74,0.08)' : '#F4F2EE', border: `1px solid ${hovered ? 'rgba(196,97,74,0.15)' : '#E8E6E0'}`, transition: 'all 0.3s' }}>
+            <span key={t} style={{ padding: '6px 12px', borderRadius: 10, fontFamily: 'JetBrains Mono', fontSize: '0.75rem', color: hovered ? 'var(--accent-text)' : '#525252', background: hovered ? 'rgba(196,97,74,0.08)' : '#F4F2EE', border: `1px solid ${hovered ? 'rgba(196,97,74,0.15)' : '#E8E6E0'}`, transition: 'all 0.3s' }}>
               {t}
             </span>
           ))}
           {project.tech.length > 3 && (
-            <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.65rem', color: '#A3A3A3', display: 'flex', alignItems: 'center', marginLeft: 4 }}>
+            <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.75rem', color: '#6B6B6B', display: 'flex', alignItems: 'center', marginLeft: 4 }}>
               + {project.tech.length - 3}
             </span>
           )}
@@ -355,10 +353,10 @@ export default function Projects() {
             }}
             className="group"
           >
-            <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: '#A3A3A3', letterSpacing: '0.05em' }}>
+            <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: '#6B6B6B', letterSpacing: '0.05em' }}>
               Check out more projects on
             </span>
-            <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: '#C4614A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+            <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: 'var(--accent-text)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
               GitHub <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </a>

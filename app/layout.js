@@ -1,5 +1,7 @@
+import './fonts.css';
 import './globals.css';
 import JsonLd from '../components/JsonLd';
+import MotionProvider from '../components/MotionProvider';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -42,8 +44,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <JsonLd />
       </head>
       <body>
@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
             This site needs JavaScript — enable it to view the portfolio.
           </div>
         </noscript>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>

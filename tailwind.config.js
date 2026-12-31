@@ -10,8 +10,8 @@ module.exports = {
       colors: {
         bg:      { DEFAULT: '#FAFAF8', secondary: '#F4F2EE' },
         surface: { DEFAULT: '#FFFFFF', hover: '#FAFAF8' },
-        ink:     { DEFAULT: '#111111', secondary: '#525252', muted: '#A3A3A3', faint: '#D4D2CE' },
-        accent:  { DEFAULT: '#C4614A', light: '#E8896F', dark: '#9E4A36', warm: '#F5EDE8' },
+        ink:     { DEFAULT: '#111111', secondary: '#525252', muted: '#6B6B6B', faint: '#D4D2CE' },
+        accent:  { DEFAULT: '#C4614A', light: '#E8896F', dark: '#9E4A36', cta: '#B3543F', text: '#A64F39', warm: '#F5EDE8' },
         border:  { DEFAULT: '#E8E6E0', strong: '#C8C6C0' },
         success: '#2D7D52',
         warning: '#92400E',
@@ -22,7 +22,7 @@ module.exports = {
         mono:    ['JetBrains Mono', 'monospace'],
       },
       fontSize: {
-        '2xs': '0.65rem',
+        '2xs': '0.75rem',
       },
       boxShadow: {
         'xs':       '0 1px 2px rgba(0,0,0,0.06)',

@@ -6,6 +6,7 @@ import { Menu, X, Download, ArrowUpRight } from 'lucide-react';
 import { track } from '@vercel/analytics';
 import Magnetic from './Magnetic';
 import { personal } from '../lib/data';
+import { scrollToId, scrollToTop } from '../lib/motion';
 
 const navLinks = [
   { label: 'About',      href: '#about' },
@@ -38,7 +39,7 @@ export default function Navbar() {
 
   const go = (href) => {
     setMenuOpen(false);
-    document.getElementById(href.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' });
+    scrollToId(href.replace('#', ''));
   };
 
   return (
@@ -81,8 +82,8 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
           <motion.button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-display font-semibold text-lg text-[var(--text-primary)] tracking-tight hover:text-[var(--accent)] transition-colors duration-200"
+            onClick={() => scrollToTop()}
+            className="font-display font-semibold text-lg text-[var(--text-primary)] tracking-tight hover:text-[var(--accent-text)] transition-colors duration-200"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             style={{ fontStyle: 'italic' }}
@@ -99,7 +100,7 @@ export default function Navbar() {
                   key={link.href}
                   onClick={() => go(link.href)}
                   className="relative font-body text-sm font-medium transition-colors duration-200"
-                  style={{ color: isActive ? 'var(--accent)' : 'var(--text-secondary)' }}
+                  style={{ color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)' }}
                 >
                   {link.label}
                   <motion.span
@@ -119,7 +120,7 @@ export default function Navbar() {
             <button
               onClick={() => window.dispatchEvent(new Event('open-cmdk'))}
               aria-label="Open command palette"
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] font-mono text-[0.6rem] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] font-mono text-xs text-[var(--text-muted)] hover:text-[var(--accent-text)] hover:border-[var(--accent)] transition-colors"
             >
               ⌘K
             </button>
@@ -171,7 +172,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => go(link.href)}
-                className="font-display text-3xl font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+                className="font-display text-3xl font-semibold text-[var(--text-primary)] hover:text-[var(--accent-text)] transition-colors"
                 style={{ fontStyle: 'italic' }}
               >
                 {link.label}

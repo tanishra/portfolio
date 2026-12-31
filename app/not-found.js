@@ -34,7 +34,7 @@ function GlitchTerminal() {
         <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
         <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
         <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
-        <span className="ml-2 text-[var(--text-muted)] text-[10px]">agent_loop.py</span>
+        <span className="ml-2 text-[var(--text-muted)] text-xs">agent_loop.py</span>
       </div>
       <div className="space-y-1.5">
         {lines.map((line, i) => (
@@ -45,7 +45,7 @@ function GlitchTerminal() {
             transition={{ duration: 0.3 }}
             className={
               line.includes('ERROR') || line.includes('404')
-                ? 'text-red-400'
+                ? 'text-red-700'
                 : line.includes('redirecting')
                 ? 'text-[var(--success)]'
                 : 'text-[var(--text-muted)]'
@@ -145,7 +145,7 @@ export default function NotFound() {
           <Link href="/">
             <motion.span
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-body font-semibold text-sm text-[var(--bg)] cursor-pointer"
-              style={{ background: 'linear-gradient(135deg, #C4614A, #9E4A36)' }}
+              style={{ background: 'linear-gradient(135deg, var(--accent-cta), var(--accent-dark))' }}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -156,7 +156,7 @@ export default function NotFound() {
 
           <motion.button
             onClick={() => window.history.back()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-secondary)] font-body text-sm hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-secondary)] font-body text-sm hover:border-[var(--accent)] hover:text-[var(--accent-text)] transition-all duration-200"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >

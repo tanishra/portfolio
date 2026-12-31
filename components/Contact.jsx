@@ -23,15 +23,15 @@ function Field({ label, id, type='text', value, onChange, placeholder, required,
   const Tag  = isTA ? 'textarea' : 'input';
   return (
     <div style={{display:'flex',flexDirection:'column',gap:6}}>
-      <label htmlFor={id} style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.65rem',textTransform:'uppercase',letterSpacing:'0.15em',color:'var(--text-muted)'}}>
-        {label}{required && <span style={{color:'var(--accent)',marginLeft:3}}>*</span>}
+      <label htmlFor={id} style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',textTransform:'uppercase',letterSpacing:'0.15em',color:'var(--text-muted)'}}>
+        {label}{required && <span style={{color:'var(--accent-text)',marginLeft:3}}>*</span>}
       </label>
       <Tag
         id={id} name={id} type={isTA ? undefined : type}
         value={value} onChange={onChange} placeholder={placeholder}
         required={required} rows={isTA ? (rows || 5) : undefined}
-        style={{width:'100%',padding:'11px 14px',borderRadius:10,background:'var(--surface)',border:'1px solid var(--border)',fontFamily:'Inter,sans-serif',fontSize:'0.875rem',color:'var(--text-primary)',outline:'none',resize:'none',transition:'border-color 0.2s ease'}}
-        onFocus={e=>{e.target.style.borderColor='var(--accent)';}}
+        style={{width:'100%',padding:'11px 14px',borderRadius:10,background:'var(--surface)',border:'1px solid var(--border)',fontFamily:'Inter,sans-serif',fontSize:'0.875rem',color:'var(--text-primary)',resize:'none',transition:'border-color 0.2s ease'}}
+        onFocus={e=>{e.target.style.borderColor='var(--accent-text)';}}
         onBlur={e=>{e.target.style.borderColor='var(--border)';}}
       />
     </div>
@@ -109,7 +109,7 @@ export default function Contact() {
             {/* Decorative top accent */}
             <div style={{height:3,width:48,borderRadius:99,background:'linear-gradient(90deg,var(--accent),var(--accent-light))',marginBottom:28}} />
 
-            <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.65rem',textTransform:'uppercase',letterSpacing:'0.18em',color:'var(--text-muted)',marginBottom:16}}>
+            <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',textTransform:'uppercase',letterSpacing:'0.18em',color:'var(--text-muted)',marginBottom:16}}>
               Find me on
             </p>
 
@@ -144,10 +144,10 @@ export default function Contact() {
                   {/* Text */}
                   <div style={{flex:1,minWidth:0}}>
                     <p style={{fontFamily:'Inter,sans-serif',fontWeight:600,fontSize:'0.875rem',color:'var(--text-primary)',margin:0}}>{h.label}</p>
-                    <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.62rem',color:'var(--text-muted)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:'2px 0 0'}}>{h.value}</p>
+                    <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',color:'var(--text-muted)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:'2px 0 0'}}>{h.value}</p>
                   </div>
 
-                  <ArrowUpRight size={13} style={{color:'var(--text-faint)',flexShrink:0}} />
+                  <ArrowUpRight size={13} style={{color:'var(--text-muted)',flexShrink:0}} />
                 </motion.a>
               ))}
             </div>
@@ -171,7 +171,7 @@ export default function Contact() {
               <div style={{padding:'20px 28px',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
                 <div>
                   <h3 className="font-display" style={{fontWeight:600,fontSize:'1.1rem',color:'var(--text-primary)',margin:0}}>Send a message</h3>
-                  <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.62rem',color:'var(--text-muted)',margin:'3px 0 0'}}>Secure line — lands in my inbox.</p>
+                  <p style={{fontFamily:'JetBrains Mono,monospace',fontSize:'0.75rem',color:'var(--text-muted)',margin:'3px 0 0'}}>Secure line — lands in my inbox.</p>
                 </div>
                 <div style={{width:8,height:8,borderRadius:'50%',background:'var(--success)',boxShadow:'0 0 0 3px rgba(45,125,82,0.15)'}} />
               </div>
@@ -204,7 +204,7 @@ export default function Contact() {
                 )}
                 {status === 'error' && (
                   <motion.div initial={{opacity:0,y:-6}} animate={{opacity:1,y:0}} role="alert"
-                    style={{display:'flex',alignItems:'center',gap:8,padding:'10px 14px',borderRadius:10,border:'1px solid rgba(220,38,38,0.2)',background:'#FEF2F2',color:'#DC2626'}}>
+                    style={{display:'flex',alignItems:'center',gap:8,padding:'10px 14px',borderRadius:10,border:'1px solid rgba(220,38,38,0.2)',background:'#FEF2F2',color:'#B91C1C'}}>
                     <AlertCircle size={14}/><span style={{fontFamily:'Inter,sans-serif',fontSize:'0.82rem'}}>{errMsg}</span>
                   </motion.div>
                 )}

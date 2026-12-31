@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400;1,9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,11 +12,13 @@
   --border-strong:  #C8C6C0;
   --text-primary:   #111111;
   --text-secondary: #525252;
-  --text-muted:     #A3A3A3;
+  --text-muted:     #6B6B6B;
   --text-faint:     #D4D2CE;
   --accent:         #C4614A;
   --accent-light:   #E8896F;
   --accent-dark:    #9E4A36;
+  --accent-cta:     #B3543F;
+  --accent-text:    #A64F39;
   --accent-warm:    #F5EDE8;
   --accent-warm2:   #FAF3F0;
   --success:        #2D7D52;
@@ -81,11 +81,11 @@ section, .btn-accent, .btn-ghost {
 /* ── Section label ──────────────────────────────────────────── */
 .section-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ── Divider ────────────────────────────────────────────────── */
@@ -100,7 +100,7 @@ section, .btn-accent, .btn-ghost {
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
-  background: var(--accent);
+  background: var(--accent-cta);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
@@ -155,11 +155,28 @@ img[alt] { display: inline-block; }
 
 /* ── Accessibility ───────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 :focus:not(:focus-visible) { outline: none; }
+
+/* High-contrast focus ring for controls sitting on dark images */
+.focus-ring-light:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(17, 17, 17, 0.55);
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ── Responsive patches ────────────────────────────────────── */
 html, body { overflow-x: hidden; }

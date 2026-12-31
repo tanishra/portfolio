@@ -60,7 +60,7 @@ export default function EasterEgg() {
             <p style={{ fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontSize: '0.95rem', color: '#FAFAF8', lineHeight: 1.2 }}>
               friday.
             </p>
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.6rem', color: 'rgba(250,250,248,0.45)', letterSpacing: '0.08em', marginTop: 2 }}>
+            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: 'rgba(250,250,248,0.75)', letterSpacing: '0.08em', marginTop: 2 }}>
               hello. i&apos;m listening.
             </p>
           </div>
