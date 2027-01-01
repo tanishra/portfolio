@@ -1,214 +1,509 @@
 'use client';
 
 import ScrambleText from './ScrambleText';
-import { useRef, useState, useMemo } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { skills, aiTools } from '../lib/data';
 
-const techMeta = {
-  // Languages
-  Python:     { icon: 'logos:python',           color: '#3776AB' },
-  Java:       { icon: 'logos:java',             color: '#ED8B00', label: 'Java' },
-  
-  // AI / ML Core
-  'LangChain':          { domain: 'langchain.com', color: '#1C3C3C' },
-  // Backend & Core
-  FastAPI:    { icon: 'logos:fastapi',          color: '#009688' },
-  Flask:      { icon: 'logos:flask',            color: '#000000' },
-  'LangGraph': { domain: 'langchain.com', color: '#1C3C3C' },
-  PipeCat:    { domain: 'pipecat.ai',   color: '#4F46E5' },
-  DeepAgents: { domain: 'langchain.com', color: '#1C3C3C' },
+/* ── Tool metadata (self-hosted logos with letter fallback) ── */
+const ICON_BASE = '/skills';
 
-  // Infrastructure & Cloud
-  Docker:     { icon: 'logos:docker-icon',      color: '#2496ED' },
-  Redis:      { icon: 'logos:redis',            color: '#DC382D' },
-  PostgreSQL: { icon: 'logos:postgresql',       color: '#336791' },
-  Supabase:   { icon: 'logos:supabase-icon',    color: '#3ECF8E' },
-  Vercel:     { icon: 'logos:vercel-icon',      color: '#111111' },
-  Neon:       { icon: 'logos:neon-icon',        color: '#00E599' },
-  MongoDB:    { icon: 'logos:mongodb-icon',     color: '#47A248' },
-  AWS:        { icon: 'logos:aws',              color: '#FF9900' },
-  
-  // Tools
-  Git:        { icon: 'logos:git-icon',         color: '#F05032' },
-  GitHub:     { icon: 'logos:github-icon',      color: '#111111' },
-  'VS Code':  { icon: 'logos:visual-studio-code', color: '#007ACC' },
-  Postman:    { icon: 'logos:postman-icon',     color: '#FF6C37' },
-
-  // AI Ecosystem Tools
-  Cursor:     { si: 'cursor',            color: '#111111', label: 'Cursor' },
-  Claude:     { icon: 'logos:claude-icon',      color: '#D97757' },
-  ChatGPT:    { icon: 'logos:openai-icon',      color: '#10A37F' },
-  Gemini:     { icon: 'logos:google-gemini',    color: '#4285F4' },
-  ElevenLabs: { si: 'elevenlabs',        color: '#111111' },
-  Deepgram:   { si: 'deepgram',          color: '#13EF95' },
-  'Sarvam AI': { domain: 'sarvam.ai',   color: '#7C3AED' },
-  Pinecone:   { icon: 'logos:pinecone-icon',    color: '#00B388' },
-  LangSmith:  { domain: 'smith.langchain.com', color: '#1C3C3C' },
-  LiveKit:    { si: 'livekit',           color: '#002CF2' },
-  DeepEval:   { domain: 'deepeval.com',   color: '#C4614A' },
-  Mem0:       { domain: 'mem0.ai',        color: '#4F46E5' },
-  Tavily:     { domain: 'tavily.com',     color: '#8B5CF6' },
-  'Claude Code': { icon: 'logos:claude-icon',    color: '#D97757' },
-  Devin:      { domain: 'devin.ai',       color: '#1E40AF' },
-  'Google Antigravity': { domain: 'antigravity.google', color: '#4285F4' },
-  Langfuse:   { domain: 'langfuse.com',   color: '#111111' },
-  n8n:        { si: 'n8n',             color: '#FF6D5A' },
-  Zapier:     { icon: 'logos:zapier-icon',      color: '#FF4F00' },
-  Weaviate:   { icon: 'logos:weaviate-icon',    color: '#00D09F' },
+const TOOLS = {
+  Python:            { icon: `${ICON_BASE}/python.svg`,      color: '#3776AB' },
+  Java:              { icon: `${ICON_BASE}/java.svg`,        color: '#ED8B00' },
+  FastAPI:           { icon: `${ICON_BASE}/fastapi.svg`,     color: '#009688' },
+  Flask:             { icon: `${ICON_BASE}/flask.svg`,       color: '#111111' },
+  LangGraph:         { icon: `${ICON_BASE}/langgraph.svg`,   color: '#1C3C3C' },
+  LangChain:         { icon: `${ICON_BASE}/langchain.svg`,   color: '#1C3C3C' },
+  PipeCat:           { icon: `${ICON_BASE}/pipecat.png`,     color: '#4F46E5' },
+  DeepAgents:        { icon: null, mono: 'DA',               color: '#1C3C3C' },
+  Docker:            { icon: `${ICON_BASE}/docker.svg`,      color: '#2496ED' },
+  Redis:             { icon: `${ICON_BASE}/redis.svg`,       color: '#DC382D' },
+  PostgreSQL:        { icon: `${ICON_BASE}/postgresql.svg`,  color: '#336791' },
+  Supabase:          { icon: `${ICON_BASE}/supabase.svg`,    color: '#3ECF8E' },
+  Vercel:            { icon: `${ICON_BASE}/vercel.svg`,      color: '#111111' },
+  Neon:              { icon: `${ICON_BASE}/neon.svg`,        color: '#00E599' },
+  MongoDB:           { icon: `${ICON_BASE}/mongodb.svg`,     color: '#47A248' },
+  AWS:               { icon: `${ICON_BASE}/aws.svg`,         color: '#FF9900' },
+  Git:               { icon: `${ICON_BASE}/git.svg`,         color: '#F05032' },
+  GitHub:            { icon: `${ICON_BASE}/github.svg`,      color: '#111111' },
+  'VS Code':         { icon: `${ICON_BASE}/vscode.svg`,      color: '#007ACC' },
+  Postman:           { icon: `${ICON_BASE}/postman.svg`,     color: '#FF6C37' },
+  Cursor:            { icon: `${ICON_BASE}/cursor.svg`,      color: '#111111' },
+  Claude:            { icon: `${ICON_BASE}/claude.svg`,      color: '#D97757' },
+  ChatGPT:           { icon: `${ICON_BASE}/chatgpt.svg`,     color: '#10A37F' },
+  Gemini:            { icon: `${ICON_BASE}/gemini.svg`,      color: '#4285F4' },
+  ElevenLabs:        { icon: `${ICON_BASE}/elevenlabs.svg`,  color: '#111111' },
+  Deepgram:          { icon: `${ICON_BASE}/deepgram.svg`,    color: '#13EF95' },
+  LiveKit:           { icon: `${ICON_BASE}/livekit.svg`,     color: '#002CF2' },
+  Pinecone:          { icon: `${ICON_BASE}/pinecone.svg`,    color: '#00B388' },
+  Weaviate:          { icon: `${ICON_BASE}/weaviate.svg`,    color: '#00D09F' },
+  LangSmith:         { icon: `${ICON_BASE}/langsmith.png`,   color: '#1C3C3C' },
+  Langfuse:          { icon: `${ICON_BASE}/langfuse.png`,    color: '#111111' },
+  DeepEval:          { icon: `${ICON_BASE}/deepeval.png`,    color: '#C4614A' },
+  Mem0:              { icon: `${ICON_BASE}/mem0.png`,        color: '#4F46E5' },
+  Tavily:            { icon: `${ICON_BASE}/tavily.png`,      color: '#8B5CF6' },
+  n8n:               { icon: `${ICON_BASE}/n8n.svg`,         color: '#FF6D5A' },
+  Zapier:            { icon: `${ICON_BASE}/zapier.svg`,      color: '#FF4F00' },
+  'Claude Code':     { icon: `${ICON_BASE}/claude.svg`,      color: '#D97757' },
+  Devin:             { icon: `${ICON_BASE}/devin.png`,       color: '#1E40AF' },
+  'Google Antigravity': { icon: `${ICON_BASE}/antigravity.png`, color: '#4285F4' },
+  'Sarvam AI':       { icon: `${ICON_BASE}/sarvam.png`,      color: '#7C3AED' },
 };
 
-const skillCategories = [
-  { key: 'languages',      label: 'Languages',      accent: '#3776AB' },
-  { key: 'frameworks',     label: 'Frameworks',     accent: '#009688' },
-  { key: 'infrastructure', label: 'Cloud & Data',   accent: '#DC382D' },
-  { key: 'tools',          label: 'Workflow',       accent: '#525252' },
+const GROUPS = [
+  {
+    id: 'frameworks',
+    title: 'Frameworks & agents',
+    glow: '#1C3C3C',
+    tools: ['FastAPI', 'Flask', 'LangGraph', 'LangChain', 'PipeCat', 'DeepAgents'],
+  },
+  {
+    id: 'voice',
+    title: 'Voice & realtime',
+    glow: '#13EF95',
+    tools: aiTools
+      .filter((tool) => tool.category === 'Voice' && tool.name !== 'PipeCat')
+      .map((tool) => tool.name),
+  },
+  {
+    id: 'models',
+    title: 'Models & reasoning',
+    glow: '#D97757',
+    tools: ['Claude', 'ChatGPT', 'Gemini', 'Tavily'],
+  },
+  {
+    id: 'data',
+    title: 'Cloud & data',
+    glow: '#336791',
+    tools: [
+      ...skills.infrastructure.filter((name) => name !== 'Vercel'),
+      'Pinecone',
+      'Weaviate',
+      'Mem0',
+    ],
+  },
+  {
+    id: 'quality',
+    title: 'Quality & observability',
+    glow: '#C4614A',
+    tools: ['LangSmith', 'Langfuse', 'DeepEval'],
+  },
+  {
+    id: 'ship',
+    title: 'Build & automate',
+    glow: '#FF6D5A',
+    tools: [...skills.languages, ...skills.tools, 'Vercel', 'n8n', 'Zapier'],
+  },
 ];
 
-const toolCategories = [
-  { key: 'All',   label: 'All Tools', accent: '#111111' },
-  { key: 'LLM',   label: 'Reasoning', accent: '#C4614A' },
-  { key: 'Voice', label: 'Voice AI',  accent: '#10A37F' },
-  { key: 'Infra', label: 'Infra',     accent: '#1a7a4a' },
-  { key: 'Dev',   label: 'Dev Tools', accent: '#111111' },
-  { key: 'Auto',  label: 'Automation', accent: '#FF6D5A' },
-];
+// Inner → outer ring assignment (few tools inside, many outside)
+// Group indices: 0 frameworks, 1 voice, 2 models, 3 data, 4 quality, 5 ship
+const RING_OF_GROUP = [3, 2, 1, 4, 0, 5];
+const GROUP_OF_RING = [4, 2, 1, 0, 3, 5];
+const RADII_DESKTOP = [0.44, 0.54, 0.64, 0.75, 0.87, 1.0];
+const RADII_MOBILE = [0.52, 0.61, 0.7, 0.79, 0.89, 1.0];
 
-const fadeUp = (d = 0) => ({
-  hidden: { opacity: 0, y: 24 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: d } },
-});
+const BUBBLES = GROUPS.flatMap((group, gi) =>
+  group.tools.map((toolName, ti) => ({
+    key: `${gi}-${toolName}`,
+    gi,
+    ti,
+    toolName,
+    ringIdx: RING_OF_GROUP[gi],
+    base: ti / group.tools.length + RING_OF_GROUP[gi] * 0.13,
+    speed: 0.024 + (5 - RING_OF_GROUP[gi]) * 0.006,
+  }))
+);
 
-function iconUrlsFor(meta) {
-  const urls = [];
-  if (meta.si) urls.push(`https://cdn.simpleicons.org/${meta.si}/${(meta.color || '111111').replace('#', '')}`);
-  if (meta.icon) urls.push(`https://api.iconify.design/${meta.icon.replace(':', '/')}.svg`);
-  if (meta.domain) urls.push(`https://www.google.com/s2/favicons?domain=${meta.domain}&sz=128`);
-  return urls;
-}
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function TechImg({ meta, label, imgClass, letterClass }) {
-  const [stage, setStage] = useState(0);
-  const url = iconUrlsFor(meta)[stage];
-  if (!url) {
-    return <span className={letterClass} style={{ color: meta.color }}>{meta.letter || label.charAt(0)}</span>;
+function ellipseArcTable(rx, ry, samples = 360) {
+  const lengths = [0];
+  let prevX = rx;
+  let prevY = 0;
+  let total = 0;
+  for (let i = 1; i <= samples; i += 1) {
+    const angle = (i / samples) * Math.PI * 2;
+    const x = Math.cos(angle) * rx;
+    const y = Math.sin(angle) * ry;
+    total += Math.hypot(x - prevX, y - prevY);
+    lengths.push(total);
+    prevX = x;
+    prevY = y;
   }
-  return <img src={url} alt={label} className={imgClass} onError={() => setStage((s) => s + 1)} loading="lazy" />;
+  return { rx, ry, samples, lengths, total };
 }
 
-function SkillCard({ name, index, isTool = false, description = "" }) {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-  const meta = techMeta[name] || { icon: null, color: '#525252' };
-  const label = meta.label || name;
-  const color = meta.color;
+function pointAtFraction(table, u) {
+  const wrapped = ((u % 1) + 1) % 1;
+  const target = wrapped * table.total;
+  let lo = 0;
+  let hi = table.samples;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (table.lengths[mid] < target) lo = mid + 1;
+    else hi = mid;
+  }
+  const idx = Math.max(1, lo);
+  const len0 = table.lengths[idx - 1];
+  const len1 = table.lengths[idx];
+  const frac = len1 > len0 ? (target - len0) / (len1 - len0) : 0;
+  const angle = ((idx - 1 + frac) / table.samples) * Math.PI * 2;
+  return { x: Math.cos(angle) * table.rx, y: Math.sin(angle) * table.ry, angle };
+}
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
+function formatTitle(title) {
+  const parts = title.split(' & ');
+  if (parts.length !== 2) return title;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.03, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={`relative group p-5 rounded-2xl border transition-all duration-500 overflow-hidden cursor-default bg-white ${isTool ? 'min-h-[140px]' : ''}`}
-      style={{ borderColor: isHovered ? `${color}40` : 'var(--border)' }}
-    >
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: `radial-gradient(circle 100px at ${mousePos.x}px ${mousePos.y}px, ${color}12, transparent)` }} />
-      <div className={`relative z-10 flex ${isTool ? 'flex-col items-start text-left' : 'flex-col items-center text-center'} gap-4`}>
-        <div className={`w-12 h-12 flex items-center justify-center rounded-xl bg-[#F4F2EE] group-hover:bg-white transition-colors duration-300 shadow-sm border border-transparent group-hover:border-[#E8E6E0]`}>
-          <TechImg meta={meta} label={label} imgClass="w-7 h-7 object-contain group-hover:scale-110 transition-all duration-300" letterClass="text-xl font-display font-bold" />
-        </div>
-        <div className="w-full">
-          <h4 className="font-body text-[13px] font-semibold text-[#111111]">{label}</h4>
-          {isTool && description && (
-             <p className="font-body text-xs text-[var(--text-muted)] mt-1 leading-tight line-clamp-2">{description}</p>
-          )}
-          {!isTool && <div className="h-0.5 w-0 group-hover:w-full transition-all duration-500 mt-1 mx-auto" style={{ background: color }} />}
-        </div>
-      </div>
-    </motion.div>
+    <>
+      {parts[0]} <em>&amp;</em> {parts[1]}
+    </>
+  );
+}
+
+function ToolIcon({ name }) {
+  const meta = TOOLS[name];
+  const [failed, setFailed] = useState(false);
+  if (!meta) return null;
+  const fallback = meta.mono || name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
+  if (!meta.icon || failed) {
+    return (
+      <span className="core-tool-mono" style={{ color: meta.color }}>
+        {fallback}
+      </span>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- self-hosted local logos
+    <img src={meta.icon} alt="" loading="eager" decoding="async" onError={() => setFailed(true)} />
   );
 }
 
 export default function Skills() {
-  const [view, setView] = useState('skills'); // 'skills' or 'tools'
-  const [activeKey, setActiveKey] = useState('languages');
-  const [activeToolCat, setActiveToolCat] = useState('All');
+  const [layout, setLayout] = useState(null);
+  const [active, setActive] = useState(0);
+  const [hover, setHover] = useState(null);
 
-  const activeItems = useMemo(() => {
-    if (view === 'skills') return skills[activeKey] || [];
-    return activeToolCat === 'All' ? aiTools : aiTools.filter(t => t.category === activeToolCat);
-  }, [view, activeKey, activeToolCat]);
+  const trackRef = useRef(null);
+  const stickyRef = useRef(null);
+  const stageRef = useRef(null);
+  const dialRef = useRef(null);
+  const tipRef = useRef(null);
+  const bubbleElsRef = useRef([]);
+  const geometryRef = useRef({ tables: null, rings: [], cx: 0, cy: 0, w: 0, h: 0, ui: 0.6 });
+  const progressRef = useRef(0);
+  const hoverRef = useRef(null);
+  const visGroupRef = useRef(0);
 
-  const categories = view === 'skills' ? skillCategories : toolCategories;
-  const currentActiveKey = view === 'skills' ? activeKey : activeToolCat;
-  const setKey = view === 'skills' ? setActiveKey : setActiveToolCat;
-  
-  const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const visGroup = hover !== null ? hover : active;
+
+  useEffect(() => {
+    visGroupRef.current = visGroup;
+  }, [visGroup]);
+
+  // Measure stage + orbiting rings on mount / resize
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+
+    const measure = () => {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (!w || !h) return;
+      const mobile = w < 640;
+      const baseRy = mobile ? 0.44 : 0.35;
+      const ryFactors = [baseRy - 0.012, baseRy - 0.006, baseRy, baseRy + 0.006, baseRy + 0.012, baseRy + 0.018];
+      const maxRy = ryFactors[ryFactors.length - 1];
+      const maxRx = Math.max(96, Math.min(w * 0.44, (h / 2 - 48) / maxRy));
+      const ui = clamp(w / 1150, 0.6, 1);
+      const fractions = mobile ? RADII_MOBILE : RADII_DESKTOP;
+      const radii = fractions.map((fraction) => maxRx * fraction);
+      const rings = radii.map((rx, r) => ({ rx, ry: rx * ryFactors[r] }));
+      const tables = rings.map((ring) => ellipseArcTable(ring.rx, ring.ry));
+      const geo = { w, h, cx: w / 2, cy: h / 2, ui, rings, tables };
+      geometryRef.current = geo;
+      stage.style.setProperty('--ui', ui.toFixed(3));
+      stage.style.setProperty('--bubble', `${(46 * ui).toFixed(1)}px`);
+      bubbleElsRef.current = Array.from(stage.querySelectorAll('.core-tool'));
+      setLayout(geo);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
+
+  // Scroll-driven active group (pinned track)
+  useEffect(() => {
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const track = trackRef.current;
+      const sticky = stickyRef.current;
+      if (!track || !sticky) return;
+      const stickyTop = parseFloat(window.getComputedStyle(sticky).top) || 0;
+      const rect = track.getBoundingClientRect();
+      const distance = track.offsetHeight - sticky.offsetHeight;
+      const p = distance > 0 ? clamp((stickyTop - rect.top) / distance, 0, 1) : 0;
+      progressRef.current = p;
+      const index = Math.min(GROUPS.length - 1, Math.max(0, Math.floor(p * GROUPS.length)));
+      setActive((prev) => (prev === index ? prev : index));
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  // Orbital motion: trade-time + scroll + dial rotation
+  useEffect(() => {
+    let raf = 0;
+    let last = 0;
+    let time = 0;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      if (!last) last = now;
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      if (!reduce) {
+        time += dt * (hoverRef.current !== null ? 0.06 : 1);
+      }
+      const geo = geometryRef.current;
+      if (!geo.tables || !geo.tables.length) return;
+      const p = progressRef.current;
+      const nodes = bubbleElsRef.current;
+      for (let i = 0; i < BUBBLES.length; i += 1) {
+        const el = nodes[i];
+        if (!el) continue;
+        const b = BUBBLES[i];
+        const table = geo.tables[b.ringIdx];
+        const u = b.base + (reduce ? 0 : time * b.speed) + p * 0.8;
+        const point = pointAtFraction(table, u);
+        const depth = (Math.sin(point.angle) + 1) / 2;
+        const boost = b.gi === visGroupRef.current ? 1.07 : 1;
+        const scale = (0.84 + depth * 0.18) * boost;
+        el.style.transform = `translate3d(${point.x.toFixed(1)}px, ${point.y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.zIndex = String(Math.round(8 + depth * 34));
+      }
+      if (dialRef.current) {
+        const deg = p * 150 + (reduce ? 0 : time * 2.2);
+        dialRef.current.style.transform = `translate(-50%, -50%) rotate(${deg.toFixed(1)}deg)`;
+      }
+    };
+
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const jumpTo = (groupIndex) => {
+    const track = trackRef.current;
+    const sticky = stickyRef.current;
+    if (!track || !sticky) return;
+    const stickyTop = parseFloat(window.getComputedStyle(sticky).top) || 0;
+    const trackTop = window.scrollY + track.getBoundingClientRect().top;
+    const distance = track.offsetHeight - sticky.offsetHeight;
+    const targetP = (groupIndex + 0.5) / GROUPS.length;
+    const targetY = trackTop - stickyTop + targetP * distance;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const lenis = window.__lenis;
+    if (!prefersReduced && lenis?.scrollTo) {
+      lenis.scrollTo(targetY, { duration: 0.85 });
+    } else {
+      window.scrollTo({ top: targetY, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+  };
+
+  const placeTip = (groupIndex, event) => {
+    const tip = tipRef.current;
+    const stage = stageRef.current;
+    if (!tip || !stage) return;
+    const rect = stage.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    tip.textContent = GROUPS[groupIndex].title;
+    tip.classList.add('is-visible');
+    const flipLeft = x + 16 + tip.offsetWidth > rect.width - 4;
+    tip.classList.toggle('is-left', flipLeft);
+    tip.style.left = `${clamp(x, 4, rect.width - 4).toFixed(1)}px`;
+    tip.style.top = `${clamp(y, 26, rect.height - 26).toFixed(1)}px`;
+  };
+
+  const hideTip = () => {
+    tipRef.current?.classList.remove('is-visible');
+  };
+
+  const handleRingEnter = (groupIndex, event) => {
+    placeTip(groupIndex, event);
+    hoverRef.current = groupIndex;
+    setHover(groupIndex);
+  };
+
+  const handleRingMove = (groupIndex, event) => {
+    placeTip(groupIndex, event);
+  };
+
+  const handleRingLeave = (groupIndex) => {
+    hideTip();
+    if (hoverRef.current === groupIndex) {
+      hoverRef.current = null;
+      setHover(null);
+    }
+  };
+
+  const handleToolEnter = (groupIndex) => {
+    hideTip();
+    hoverRef.current = groupIndex;
+    setHover(groupIndex);
+  };
+
+  const handleToolLeave = (groupIndex) => {
+    if (hoverRef.current === groupIndex) {
+      hoverRef.current = null;
+      setHover(null);
+    }
+  };
+
+  const activeRing = RING_OF_GROUP[visGroup];
+  const stageStyle = { '--g': GROUPS[visGroup].glow };
 
   return (
-    <section id="skills" ref={containerRef} className="py-32 bg-[#FAFAF8] relative overflow-hidden">
-      <div className="absolute top-1/4 -right-24 w-96 h-96 bg-[#C4614A] opacity-[0.03] blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 -left-24 w-96 h-96 bg-[#E8896F] opacity-[0.03] blur-[120px] rounded-full pointer-events-none" />
+    <section id="skills" className="skills-type-section">
+      <div className="skills-type-track" ref={trackRef}>
+        <div className="skills-type-sticky" ref={stickyRef}>
+          <div className="skills-type-inner">
+            <header className="skills-type-head">
+              <ScrambleText className="section-label" text="03 — Skills" />
+              <div className="section-divider" style={{ marginTop: 12 }} />
+              <h2 className="skills-type-heading">
+                Engineering <span className="gradient-text skills-type-heading-accent">Intelligence.</span>
+              </h2>
+            </header>
 
-      <div className="max-w-7xl mx-auto px-6">
-        {/* ── Section label ── */}
-        <motion.div initial="hidden" animate={isInView ? 'show' : 'hidden'} variants={fadeUp(0)} style={{ marginBottom: '4rem' }}>
-          <ScrambleText className="section-label" text="03 — Skills" />
-          <div className="section-divider" style={{ marginTop: 12 }} />
-        </motion.div>
+            <div
+              className="core-stage"
+              ref={stageRef}
+              data-ready={layout ? 'true' : 'false'}
+              style={stageStyle}
+              role="group"
+              aria-label="Skill groups orbiting the active group title"
+            >
+              <div className="core-aura" aria-hidden="true" />
 
-        <div className="flex flex-col items-center text-center mb-16">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.1 }} className="font-display text-4xl md:text-6xl font-bold text-[#111111] mb-10">
-            Engineering <span className="gradient-text italic font-normal">Intelligence.</span>
-          </motion.h2>
+              <svg
+                className="core-rings"
+                viewBox={layout ? `0 0 ${layout.w} ${layout.h}` : undefined}
+                preserveAspectRatio="none"
+              >
+                {layout &&
+                  [0, 1, 2, 3, 4, 5].map((r) => {
+                    const ring = layout.rings[r];
+                    const groupIndex = GROUP_OF_RING[r];
+                    const isActive = r === activeRing;
+                    return (
+                      <g key={r}>
+                        <ellipse
+                          className={`core-ring-visual${isActive ? ' is-active' : ''}`}
+                          cx={layout.cx}
+                          cy={layout.cy}
+                          rx={ring.rx}
+                          ry={ring.ry}
+                          fill="none"
+                          stroke={isActive ? 'rgba(196, 97, 74, 0.55)' : 'rgba(17, 17, 17, 0.11)'}
+                          strokeWidth={isActive ? 1.7 : 1}
+                          strokeDasharray={isActive ? 'none' : '2 7'}
+                          pointerEvents="none"
+                        />
+                        <ellipse
+                          className={`core-ring-hit${isActive ? ' is-active' : ''}`}
+                          cx={layout.cx}
+                          cy={layout.cy}
+                          rx={ring.rx}
+                          ry={ring.ry}
+                          fill="none"
+                          stroke="transparent"
+                          strokeWidth={26}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Jump to ${GROUPS[groupIndex].title}`}
+                          onPointerEnter={(event) => handleRingEnter(groupIndex, event)}
+                          onPointerMove={(event) => handleRingMove(groupIndex, event)}
+                          onPointerLeave={() => handleRingLeave(groupIndex)}
+                          onClick={() => jumpTo(groupIndex)}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault();
+                              jumpTo(groupIndex);
+                            }
+                          }}
+                        />
+                      </g>
+                    );
+                  })}
+              </svg>
 
-          {/* View Toggle */}
-          <div className="flex p-1 bg-[#F4F2EE] rounded-2xl border border-[#E8E6E0] mb-8">
-            {['skills', 'tools'].map((v) => (
-              <button key={v} onClick={() => { setView(v); if(v==='tools') setActiveToolCat('All'); else setActiveKey('languages'); }}
-                aria-pressed={view === v}
-                className={`px-8 py-2.5 rounded-xl font-body text-sm font-semibold transition-all duration-300 ${view === v ? 'bg-white text-[#111111] shadow-sm' : 'text-[var(--text-muted)] hover:text-[#525252]'}`}>
-                {v === 'skills' ? 'Core Stack' : 'AI Ecosystem'}
-              </button>
-            ))}
+              <div className="core-type">
+                <div className="core-type-dial" ref={dialRef} aria-hidden="true">
+                  <svg viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="93" fill="none" stroke="rgba(17,17,17,0.13)" strokeWidth="0.6" strokeDasharray="0.7 4.6" />
+                    <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(196,97,74,0.34)" strokeWidth="0.7" strokeDasharray="1.5 9" />
+                    <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(17,17,17,0.06)" strokeWidth="0.6" />
+                  </svg>
+                </div>
+                <div className="core-type-title">
+                  <AnimatePresence initial={false}>
+                    <motion.h3
+                      key={visGroup}
+                      className="core-type-heading"
+                      initial={{ opacity: 0, y: 22, filter: 'blur(4px)' }}
+                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      exit={{ opacity: 0, y: -20, filter: 'blur(4px)' }}
+                      transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      {formatTitle(GROUPS[visGroup].title)}
+                    </motion.h3>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              <div className="core-tools">
+                {BUBBLES.map((bubble) => (
+                  <button
+                    key={bubble.key}
+                    type="button"
+                    className={`core-tool${bubble.gi === visGroup ? ' is-active' : ''}`}
+                    data-name={TOOLS[bubble.toolName].name}
+                    data-group={bubble.gi}
+                    aria-label={`${bubble.toolName} — jump to ${GROUPS[bubble.gi].title}`}
+                    tabIndex={-1}
+                    style={{ '--c': TOOLS[bubble.toolName].color }}
+                    onPointerEnter={() => handleToolEnter(bubble.gi)}
+                    onPointerLeave={() => handleToolLeave(bubble.gi)}
+                    onClick={() => jumpTo(bubble.gi)}
+                  >
+                    <ToolIcon name={bubble.toolName} />
+                  </button>
+                ))}
+              </div>
+
+              <div className="core-hover-tip" ref={tipRef} aria-hidden="true" />
+            </div>
           </div>
-          
-          {/* Category Switcher */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }}
-            className="flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-[#E8E6E0] shadow-sm backdrop-blur-md">
-            {categories.map((cat) => (
-              <button key={cat.key} onClick={() => setKey(cat.key)} aria-pressed={currentActiveKey === cat.key}
-                className={`px-5 py-2.5 rounded-xl font-body text-sm font-medium transition-all duration-300 relative ${currentActiveKey === cat.key ? 'text-white' : 'text-[#525252] hover:bg-[#F4F2EE]'}`}>
-                {currentActiveKey === cat.key && (
-                  <motion.div layoutId="activeTab" className="absolute inset-0 bg-[var(--accent-cta)] rounded-xl" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
-                )}
-                <span className="relative z-10">{cat.label}</span>
-              </button>
-            ))}
-          </motion.div>
         </div>
-
-        <div className="relative min-h-[400px]">
-          <AnimatePresence mode="wait">
-            <motion.div key={view + currentActiveKey} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {activeItems.map((item, i) => (
-                <SkillCard key={typeof item === 'string' ? item : item.name} name={typeof item === 'string' ? item : item.name} 
-                  description={typeof item === 'string' ? '' : item.description} index={i} isTool={view === 'tools'} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
       </div>
     </section>
   );

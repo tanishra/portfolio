@@ -22,10 +22,12 @@ export default function SmoothScroll() {
         rafId = requestAnimationFrame(raf);
       }
       rafId = requestAnimationFrame(raf);
+      window.__lenis = lenis;
     })();
     return () => {
       cancelled = true;
       if (rafId) cancelAnimationFrame(rafId);
+      if (window.__lenis === lenis) delete window.__lenis;
       lenis?.destroy();
     };
   }, []);
