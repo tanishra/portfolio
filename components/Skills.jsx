@@ -13,10 +13,10 @@ const TOOLS = {
   Java:              { icon: `${ICON_BASE}/java.svg`,        color: '#ED8B00' },
   FastAPI:           { icon: `${ICON_BASE}/fastapi.svg`,     color: '#009688' },
   Flask:             { icon: `${ICON_BASE}/flask.svg`,       color: '#111111' },
-  LangGraph:         { icon: `${ICON_BASE}/langgraph.svg`,   color: '#1C3C3C' },
-  LangChain:         { icon: `${ICON_BASE}/langchain.svg`,   color: '#1C3C3C' },
+  LangGraph:         { icon: `${ICON_BASE}/langgraph.svg`,   color: '#161F34' },
+  LangChain:         { icon: `${ICON_BASE}/langchain.svg`,   color: '#161F34' },
   PipeCat:           { icon: `${ICON_BASE}/pipecat.png`,     color: '#4F46E5' },
-  DeepAgents:        { icon: null, mono: 'DA',               color: '#1C3C3C' },
+  DeepAgents:        { icon: `${ICON_BASE}/deepagents.svg`,  color: '#161F34', mono: 'DA' },
   Docker:            { icon: `${ICON_BASE}/docker.svg`,      color: '#2496ED' },
   Redis:             { icon: `${ICON_BASE}/redis.svg`,       color: '#DC382D' },
   PostgreSQL:        { icon: `${ICON_BASE}/postgresql.svg`,  color: '#336791' },
@@ -328,19 +328,25 @@ export default function Skills() {
     }
   };
 
-  const placeTip = (groupIndex, event) => {
+  const positionTip = (event) => {
     const tip = tipRef.current;
     const stage = stageRef.current;
     if (!tip || !stage) return;
     const rect = stage.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    tip.textContent = GROUPS[groupIndex].title;
+    const x = clamp(event.clientX - rect.left, 4, rect.width - 4);
+    const y = clamp(event.clientY - rect.top, 26, rect.height - 26);
     tip.classList.add('is-visible');
     const flipLeft = x + 16 + tip.offsetWidth > rect.width - 4;
     tip.classList.toggle('is-left', flipLeft);
-    tip.style.left = `${clamp(x, 4, rect.width - 4).toFixed(1)}px`;
-    tip.style.top = `${clamp(y, 26, rect.height - 26).toFixed(1)}px`;
+    tip.style.left = `${x.toFixed(1)}px`;
+    tip.style.top = `${y.toFixed(1)}px`;
+  };
+
+  const showTip = (text, event) => {
+    const tip = tipRef.current;
+    if (!tip) return;
+    tip.textContent = text;
+    positionTip(event);
   };
 
   const hideTip = () => {
@@ -348,13 +354,9 @@ export default function Skills() {
   };
 
   const handleRingEnter = (groupIndex, event) => {
-    placeTip(groupIndex, event);
+    showTip(GROUPS[groupIndex].title, event);
     hoverRef.current = groupIndex;
     setHover(groupIndex);
-  };
-
-  const handleRingMove = (groupIndex, event) => {
-    placeTip(groupIndex, event);
   };
 
   const handleRingLeave = (groupIndex) => {
@@ -365,13 +367,14 @@ export default function Skills() {
     }
   };
 
-  const handleToolEnter = (groupIndex) => {
-    hideTip();
-    hoverRef.current = groupIndex;
-    setHover(groupIndex);
+  const handleToolEnter = (bubble, event) => {
+    showTip(bubble.toolName, event);
+    hoverRef.current = bubble.gi;
+    setHover(bubble.gi);
   };
 
   const handleToolLeave = (groupIndex) => {
+    hideTip();
     if (hoverRef.current === groupIndex) {
       hoverRef.current = null;
       setHover(null);
@@ -441,7 +444,7 @@ export default function Skills() {
                           tabIndex={0}
                           aria-label={`Jump to ${GROUPS[groupIndex].title}`}
                           onPointerEnter={(event) => handleRingEnter(groupIndex, event)}
-                          onPointerMove={(event) => handleRingMove(groupIndex, event)}
+                          onPointerMove={positionTip}
                           onPointerLeave={() => handleRingLeave(groupIndex)}
                           onClick={() => jumpTo(groupIndex)}
                           onKeyDown={(event) => {
@@ -486,12 +489,13 @@ export default function Skills() {
                     key={bubble.key}
                     type="button"
                     className={`core-tool${bubble.gi === visGroup ? ' is-active' : ''}`}
-                    data-name={TOOLS[bubble.toolName].name}
+                    data-name={bubble.toolName}
                     data-group={bubble.gi}
                     aria-label={`${bubble.toolName} — jump to ${GROUPS[bubble.gi].title}`}
                     tabIndex={-1}
                     style={{ '--c': TOOLS[bubble.toolName].color }}
-                    onPointerEnter={() => handleToolEnter(bubble.gi)}
+                    onPointerEnter={(event) => handleToolEnter(bubble, event)}
+                    onPointerMove={positionTip}
                     onPointerLeave={() => handleToolLeave(bubble.gi)}
                     onClick={() => jumpTo(bubble.gi)}
                   >
